@@ -164,6 +164,14 @@ def emojize(
 
     """
 
+    # Validate the option once, independently of whether the input happens to
+    # contain a shortcode with variant data. Otherwise a typo is silently
+    # accepted for plain strings and shortcodes without a variant.
+    if variant not in (None, 'text_type', 'emoji_type'):
+        raise ValueError(
+            "Parameter 'variant' must be either None, 'text_type' or 'emoji_type'"
+        )
+
     unicode_codes.load_from_json(language)
 
     pattern = re.compile(

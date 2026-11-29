@@ -168,6 +168,14 @@ def test_emojize_variant():
         with pytest.raises(ValueError):
             emoji.emojize(':admission_tickets:', variant='wrong')  # type: ignore[arg-type]
 
+        # An invalid variant must be rejected for every input, including strings
+        # with no shortcode and shortcodes that carry no variant data.
+        with pytest.raises(ValueError):
+            emoji.emojize('plain text', variant='wrong')  # type: ignore[arg-type]
+
+        with pytest.raises(ValueError):
+            emoji.emojize(':football:', variant='wrong')  # type: ignore[arg-type]
+
     assert emoji.emojize(':football:') == ':football:'
     assert emoji.emojize(':football:', variant='text_type') == ':football:'
     assert emoji.emojize(':football:', language='alias') == '\U0001f3c8'
